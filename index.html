@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food You Like App by Komal Gupta</title>
+  <style>
+    * {
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #f6d365, #fda085);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      background: #ff6f91;
+      color: white;
+      padding: 25px;
+      width: 100%;
+      text-align: center;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      margin: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    form {
+      margin-top: 50px;
+      background: #fff;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      max-width: 480px;
+      width: 90%;
+      animation: floatIn 0.7s ease;
+    }
+
+    @keyframes floatIn {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      font-size: 20px;
+      border: 2px solid #f093fb;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      transition: 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #f5576c;
+      outline: none;
+    }
+
+    .radio-group {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-group label {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      background-color: #ffe0f0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .radio-group label:hover {
+      background-color: #ffc9e3;
+    }
+
+    .radio-group input[type="radio"] {
+      margin-right: 12px;
+      transform: scale(1.2);
+    }
+
+    input[type="submit"] {
+      margin-top: 30px;
+      width: 100%;
+      padding: 15px;
+      font-size: 22px;
+      background: #6a89cc;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #4a69bd;
+    }
+
+    h2#msg {
+      margin-top: 35px;
+      font-size: 24px;
+      color: #2d3436;
+      background: #ffeaa7;
+      padding: 15px 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      input[type="submit"] {
+        font-size: 20px;
+      }
+
+      .radio-group label {
+        font-size: 18px;
+      }
+
+      h2#msg {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Food You Like App </h1>
+
+  <form onsubmit="show(event)">
+    <input type="text" id="name" placeholder="Enter Your Name" />
+    <div class="radio-group">
+      <label><input type="radio" name="f" id="ni" />North Indian</label>
+      <label><input type="radio" name="f" id="si" checked />South Indian</label>
+      <label><input type="radio" name="f" id="ff" />Fast Food</label>
+    </div>
+    <input type="submit" value="Submit Your Choice" />
+  </form>
+
+  <h2 id="msg"></h2>
+
+  <script>
+    function show(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name");
+      const ni = document.getElementById("ni");
+      const si = document.getElementById("si");
+      const ff = document.getElementById("ff");
+      const msg = document.getElementById("msg");
+
+      if (name.value.trim() === "") {
+        alert("Please enter your name!");
+        msg.innerHTML = "";
+        name.focus();
+        return;
+      }
+
+      if (!name.value.match("^[A-Za-z ]+$")) {
+        alert("Oops! Name should have only letters");
+        name.value = "";
+        msg.innerHTML = "";
+        name.focus();
+        return;
+      }
+
+      const food = ni.checked
+        ? "North Indian"
+        : si.checked
+        ? "South Indian"
+        : "Fast Food";
+
+      msg.innerHTML = ` <b>Name</b>: ${name.value}<br> <b>Food</b>: ${food}`;
+    }
+  </script>
+</body>
+</html>
